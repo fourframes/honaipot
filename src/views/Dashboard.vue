@@ -4,7 +4,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
           <div class="flex items-center">
-            <img src="../assets/logo.png" alt="Company Logo" class="h-10 w-auto" />
+            <img :src="logoUrl" alt="Company Logo" class="h-10 w-auto" />
             <h1 class="text-2xl font-bold text-indigo-600">Financial Dashboard</h1>
           </div>
           <div class="flex items-center">
@@ -96,6 +96,11 @@ import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import LineChart from '../components/LineChart.vue'
+import companyLogo from '../assets/logo.png'
+
+// Canary token links are set at build time, see .env.example
+const logoUrl = import.meta.env.VITE_CANARY_LOGO_URL || companyLogo
+const downloadUrl = import.meta.env.VITE_CANARY_DOWNLOAD_URL || 'https://canarytokens.org/generate'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -104,21 +109,21 @@ const currentTime = ref(new Date().toLocaleString())
 const files = [
   { 
     name: 'Financial Report 2024.pdf',
-    url: 'https://canarytokens.org/generate',
+    url: downloadUrl,
     size: '2.8 MB',
     date: 'March 15, 2024',
     type: 'Quarterly Report'
   },
   {
     name: 'Revenue Projections 2024-2025.xlsx',
-    url: 'https://canarytokens.org/generate',
+    url: downloadUrl,
     size: '1.2 MB',
     date: 'March 12, 2024',
     type: 'Financial Forecast'
   },
   {
     name: 'Board Meeting Minutes - March 2024.pdf',
-    url: 'https://canarytokens.org/generate',
+    url: downloadUrl,
     size: '856 KB',
     date: 'March 10, 2024',
     type: 'Confidential'
